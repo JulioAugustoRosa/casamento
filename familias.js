@@ -218,6 +218,9 @@ window.FAMILIAS = [
     obs: 'FOTÓGRAFA — não é convidada (trabalha no evento)' },
   { familia: 'Pedro',    grupo: 'Família do noivo', membros: ['Pedro'],    acompanhantes: 1,
     obs: 'COZINHEIRO — não é convidado (trabalha no evento)' },
+  // outra Rafa e outro Ruan, separados (não são o casal "Rafa e Ruan" da família da noiva)
+  { familia: 'Rafa',     grupo: 'Família do noivo', membros: ['Rafa'],     acompanhantes: 1 },
+  { familia: 'Ruan',     grupo: 'Família do noivo', membros: ['Ruan'] },
 
   /* ---------- FAMÍLIA DA NOIVA (lista de 16/12) ---------- */
   { familia: 'Tio Levi',    grupo: 'Família da noiva', membros: ['Tio Levi'], acompanhantes: 1 },
