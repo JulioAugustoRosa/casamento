@@ -369,6 +369,7 @@ body.menu-open #menu a{opacity:1;transform:none}
 .mb.y{background:#e5f2e6;color:var(--ok)}
 .mb.n{background:#fbeeee;color:var(--danger)}
 .badge.parcial{background:#eaf1fb;color:#4a6fa5}
+.obs{display:inline-block;margin-top:.3rem;background:#fdf6e7;border:1px solid var(--gold-light);color:#8a6d3b;border-radius:8px;padding:.1rem .55rem;font-size:.72rem;font-weight:500}
 
 /* ============ LOGIN ============ */
 .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem;background:radial-gradient(ellipse at 50% 0%,rgba(217,194,148,.22),transparent 60%),var(--ivory)}
@@ -821,11 +822,13 @@ function seedFamilies(){
     const membros = (f.membros || f.pessoas || [])
       .map(m => typeof m === 'string' ? {nome:m, vai:null} : {nome:(m.nome||m.name||''), vai:(m.vai ?? null)})
       .filter(m => m.nome && m.nome.trim());
+    // "acompanhantes: 2" = duas vagas sem nome (Acompanhante 1, Acompanhante 2)
+    for (let i = 1; i <= (Number(f.acompanhantes) || 0); i++) membros.push({nome:'Acompanhante ' + i, vai:null});
     return {
       id: f.id ? String(f.id) : familyId(f.familia || f.nome || membros[0]?.nome || ''),
       familia: f.familia || f.nome || (membros[0]?.nome) || 'Convidados',
       membros, group: f.grupo || f.group || '',
-      phone:'', message:'', notes:'', respondedAt:0, createdAt:0,
+      phone:'', message:'', notes: f.obs || f.notes || '', respondedAt:0, createdAt:0,
       status:'pendente', source:'lista', seed:true
     };
   }).filter(f => f.membros.length);
@@ -848,7 +851,7 @@ function normGuest(g){
 }
 
 // Busca tolerante: sem acento, sem caso, aceita primeiro nome e digitação parcial
-const NAME_STOP = new Set(['tio','tia','irmao','irma','sr','sra','dona','familia','vovo','vovoo']);
+const NAME_STOP = new Set(['tio','tia','irmao','irma','sr','sra','dona','familia','vovo','vovoo','acompanhante']);
 // Variações de grafia: Giovanna/Giovana, Martha/Marta, Raphaela/Rafaela, Thaís/Taís, Suzane/Susane, Katiane/Catiane...
 const looseName = (w) => w.replace(/ph/g,'f').replace(/th/g,'t').replace(/y/g,'i').replace(/h/g,'')
   .replace(/z/g,'s').replace(/k/g,'c').replace(/(.)\1+/g,'$1');
@@ -891,7 +894,10 @@ function mergedInvited(fsDocs){
     const n = normGuest(d);
     const prev = map.get(n.id);
     if (n.hidden){ map.delete(n.id); return; }
-    map.set(n.id, { ...(prev||{}), ...n, seed: prev?.seed || false });
+    const merged = { ...(prev||{}), ...n, seed: prev?.seed || false };
+    // observação e grupo vindos da lista valem enquanto o banco não tiver o seu próprio
+    if (prev){ if (d.notes === undefined) merged.notes = prev.notes; if (d.group === undefined) merged.group = prev.group; }
+    map.set(n.id, merged);
   });
   const arr = [...map.values()].filter(f => !f.hidden);
   arr.forEach(f => { f.status = familyStatus(f); });
@@ -1371,7 +1377,7 @@ const Dash = {
           <tbody>${list.map(g=>{
             const vao = (g.membros||[]).filter(m=>m.vai===true).length;
             return `<tr>
-              <td><strong>${esc(g.familia)}</strong>${g.source==='convidado'?' <span title="Confirmou pelo site" style="font-size:.75rem">🌐</span>':''}${g.duplicadaDe?' <span class="badge pendente" title="Este convite da lista já tinha sido respondido por outra pessoa; esta é uma resposta separada">2ª resposta do convite</span>':(g.foraDaLista?' <span class="badge parcial" title="Confirmou pelo site sem estar na lista de convidados">fora da lista</span>':'')}</td>
+              <td><strong>${esc(g.familia)}</strong>${g.source==='convidado'?' <span title="Confirmou pelo site" style="font-size:.75rem">🌐</span>':''}${g.duplicadaDe?' <span class="badge pendente" title="Este convite da lista já tinha sido respondido por outra pessoa; esta é uma resposta separada">2ª resposta do convite</span>':(g.foraDaLista?' <span class="badge parcial" title="Confirmou pelo site sem estar na lista de convidados">fora da lista</span>':'')}${g.notes?`<div class="obs">📝 ${esc(g.notes)}</div>`:''}</td>
               <td>${(g.membros||[]).map(m=>`<span class="mb ${m.vai===true?'y':m.vai===false?'n':''}">${esc(m.nome)}</span>`).join('')||'—'}</td>
               <td style="white-space:nowrap"><strong>${vao}</strong> / ${(g.membros||[]).length}</td>
               <td>${esc(g.phone)||'—'}</td>

@@ -178,6 +178,27 @@ window.FAMILIAS = [
       'Cristiane',
       'Pedro'
     ]
-  }
+  },
+
+  /* ---------- FAMÍLIA DO NOIVO (lista de 16/12) ----------
+     "acompanhantes: 2" = duas vagas sem nome ("Acompanhante 1", "Acompanhante 2")
+     "obs" aparece só no painel do casal (ex.: cozinheiro/fotógrafa, que não são convidados) */
+  { familia: 'Junior',   grupo: 'Família do noivo', membros: ['Junior'],   acompanhantes: 2 },
+  { familia: 'Jean',     grupo: 'Família do noivo', membros: ['Jean'],     acompanhantes: 2 },
+  { familia: 'Geni',     grupo: 'Família do noivo', membros: ['Geni'],     acompanhantes: 1 },
+  { familia: 'Daniela',  grupo: 'Família do noivo', membros: ['Daniela'],  acompanhantes: 4 },
+  { familia: 'Juliano',  grupo: 'Família do noivo', membros: ['Juliano'],  acompanhantes: 3 },
+  { familia: 'Sueli',    grupo: 'Família do noivo', membros: ['Sueli'],    acompanhantes: 2 },
+  { familia: 'Silvana',  grupo: 'Família do noivo', membros: ['Silvana'],  acompanhantes: 2 },
+  { familia: 'Joazinho', grupo: 'Família do noivo', membros: ['Joazinho'], acompanhantes: 1 },
+  { familia: 'Rosicleia', grupo: 'Família do noivo', membros: ['Rosicleia'], acompanhantes: 2 },
+  { familia: 'Cidi',     grupo: 'Família do noivo', membros: ['Cidi'],     acompanhantes: 1 },
+  { familia: 'Laicieli', grupo: 'Família do noivo', membros: ['Laicieli'], acompanhantes: 3 },
+  { familia: 'Rosangela', grupo: 'Família do noivo', membros: ['Rosangela'], acompanhantes: 2 },
+  { familia: 'Gabi',     grupo: 'Família do noivo', membros: ['Gabi'],     acompanhantes: 2 },
+  { familia: 'Marli',    grupo: 'Família do noivo', membros: ['Marli'],    acompanhantes: 3 },
+  { familia: 'Claudio',  grupo: 'Família do noivo', membros: ['Claudio'],  acompanhantes: 1 },
+  { familia: 'Francisco', grupo: 'Família do noivo', membros: ['Francisco'], acompanhantes: 1,
+    obs: 'COZINHEIRO — não é convidado (trabalha no evento)' }
 
 ];
