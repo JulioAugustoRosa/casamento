@@ -199,6 +199,29 @@ window.FAMILIAS = [
   { familia: 'Marli',    grupo: 'Família do noivo', membros: ['Marli'],    acompanhantes: 3 },
   { familia: 'Claudio',  grupo: 'Família do noivo', membros: ['Claudio'],  acompanhantes: 1 },
   { familia: 'Francisco', grupo: 'Família do noivo', membros: ['Francisco'], acompanhantes: 1,
-    obs: 'COZINHEIRO — não é convidado (trabalha no evento)' }
+    obs: 'COZINHEIRO — não é convidado (trabalha no evento)' },
+
+  // nomes repetidos com outros convidados: o Júlio pediu para colocar mesmo assim
+  { familia: 'Regina',   grupo: 'Família do noivo', membros: ['Regina'],   acompanhantes: 2 },
+  { familia: 'Leni',     grupo: 'Família do noivo', membros: ['Leni'],     acompanhantes: 1 },
+  { familia: 'Lucia',    grupo: 'Família do noivo', membros: ['Lucia'],    acompanhantes: 1 },
+  { familia: 'Daniel',   grupo: 'Família do noivo', membros: ['Daniel'],   acompanhantes: 4 },
+  { familia: 'Sandra',   grupo: 'Família do noivo', membros: ['Sandra'],   acompanhantes: 1 },
+  { familia: 'Vera Santana', grupo: 'Família do noivo', membros: ['Vera Santana'], acompanhantes: 1 },
+  { familia: 'Maria Antonia', grupo: 'Família do noivo', membros: ['Maria Antonia'], acompanhantes: 3 },
+  { familia: 'Valéria',  grupo: 'Família do noivo', membros: ['Valéria'],  acompanhantes: 1 },
+  { familia: 'Ana',      grupo: 'Família do noivo', membros: ['Ana'],      acompanhantes: 1 },
+  { familia: 'Jordana',  grupo: 'Família do noivo', membros: ['Jordana'],  acompanhantes: 1 },
+  { familia: 'Rogerio',  grupo: 'Família do noivo', membros: ['Rogerio'],  acompanhantes: 1 },
+  { familia: 'Flavia',   grupo: 'Família do noivo', membros: ['Flavia'],   acompanhantes: 3 },
+  { familia: 'Josi',     grupo: 'Família do noivo', membros: ['Josi'],     acompanhantes: 1,
+    obs: 'FOTÓGRAFA — não é convidada (trabalha no evento)' },
+  { familia: 'Pedro',    grupo: 'Família do noivo', membros: ['Pedro'],    acompanhantes: 1,
+    obs: 'COZINHEIRO — não é convidado (trabalha no evento)' },
+
+  /* ---------- FAMÍLIA DA NOIVA (lista de 16/12) ---------- */
+  { familia: 'Tio Levi',    grupo: 'Família da noiva', membros: ['Tio Levi'], acompanhantes: 1 },
+  { familia: 'Tio Eli',     grupo: 'Família da noiva', membros: ['Tio Eli'],  acompanhantes: 1 },
+  { familia: 'Rafa e Ruan', grupo: 'Família da noiva', membros: ['Rafa', 'Ruan'] }
 
 ];
